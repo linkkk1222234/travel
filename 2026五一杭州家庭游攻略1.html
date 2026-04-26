@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a2e">
+<title>2026五一·杭州家庭游攻略</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f7f4ef;
+    --accent: #c4553a;
+    --accent-light: #e8d5c4;
+    --jade: #5b8c6f;
+    --jade-light: #e0ede4;
+    --gold: #b8860b;
+    --gold-light: #f5ecd7;
+    --mist: #e8e4dd;
+    --stone: #6b6b6b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1a1a2e 0%, #2d3a4a 40%, #4a6741 100%);
+    overflow: hidden;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(196,85,58,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(91,140,111,0.2) 0%, transparent 50%);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #e8d5c4, #f5ecd7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+  }
+
+  .hero-meta div {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .hero-meta .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Overview Section ── */
+  .overview {
+    padding: 4rem 0 3rem;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .overview-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--mist);
+    transition: transform 0.2s;
+  }
+
+  @media (hover: hover) {
+    .overview-card:hover { transform: translateY(-2px); }
+  }
+
+  .overview-card .date {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .overview-card .title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .overview-card .transport {
+    font-size: 0.8rem;
+    color: var(--stone);
+  }
+
+  /* ── Section Headers ── */
+  .section-header {
+    text-align: center;
+    padding: 4rem 0 2rem;
+  }
+
+  .section-header .day-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.3rem 1.2rem;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.3;
+  }
+
+  .section-header .subtitle {
+    color: var(--stone);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    margin: 1rem 0 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--mist);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.1rem;
+    top: 0.6rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+  }
+
+  .timeline-time {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    color: var(--stone);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ── Info Cards ── */
+  .info-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--mist);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .info-card.highlight {
+    border-left: 4px solid var(--accent);
+  }
+
+  .info-card.jade {
+    border-left: 4px solid var(--jade);
+    background: var(--jade-light);
+  }
+
+  .info-card.gold {
+    border-left: 4px solid var(--gold);
+    background: var(--gold-light);
+  }
+
+  .info-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .info-card p, .info-card li {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #444;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-card ul li {
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .info-card ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  /* ── Food Card ── */
+  .food-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--mist);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .food-card .food-name {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .food-card .food-type {
+    font-size: 0.8rem;
+    color: var(--stone);
+    margin-top: 0.2rem;
+  }
+
+  .food-card .food-desc {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 0.4rem;
+  }
+
+  .food-card .food-price {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--mist);
+    font-size: 1.5rem;
+    letter-spacing: 1rem;
+  }
+
+
+
+  /* ── Car Rental Section ── */
+  .rental-section {
+    background: var(--ink);
+    color: var(--white);
+    padding: 4rem 0;
+    margin: 3rem 0;
+  }
+
+  .rental-section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .rental-section .subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .rental-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .rental-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .rental-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    color: var(--accent-light);
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .rental-card p, .rental-card li {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  .rental-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .rental-card ul li {
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .rental-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    color: var(--stone);
+    font-size: 0.8rem;
+  }
+
+  .footer .tagline {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Mobile First ── */
+  @media (max-width: 600px) {
+    body { font-size: 15px; -webkit-text-size-adjust: 100%; }
+
+    .hero { min-height: 75vh; padding: 1.5rem; }
+    .hero h1 { font-size: 2rem; }
+    .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.3em; }
+    .hero-meta { flex-direction: column; align-items: center; gap: 0.6rem; font-size: 0.8rem; }
+
+    .container { padding: 0 1rem; }
+
+    .section-header { padding: 2.5rem 0 1.5rem; }
+    .section-header h2 { font-size: 1.4rem; }
+    .section-header .subtitle { font-size: 0.85rem; }
+
+    .overview { padding: 2.5rem 0 1.5rem; }
+    .overview-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .overview-card { padding: 1rem; }
+    .overview-card .date { font-size: 0.8rem; }
+    .overview-card .title { font-size: 0.9rem; }
+    .overview-card .transport { font-size: 0.75rem; }
+
+    .timeline { padding-left: 1.8rem; }
+    .timeline-item { margin-bottom: 1.5rem; }
+    .timeline-item::before { left: -1.55rem; width: 8px; height: 8px; }
+    .timeline-time { font-size: 0.8rem; }
+    .timeline-title { font-size: 0.95rem; }
+    .timeline-desc { font-size: 0.85rem; }
+
+    .info-card { padding: 1.2rem; border-radius: 10px; }
+    .info-card h3 { font-size: 1rem; }
+    .info-card p, .info-card li { font-size: 0.85rem; }
+
+    .food-card { flex-direction: column; padding: 1.2rem; gap: 0.6rem; }
+    .food-card .food-name { font-size: 0.95rem; }
+    .food-card .food-price { font-size: 0.9rem; }
+
+    .divider { padding: 2rem 0; font-size: 1.2rem; }
+
+    .rental-section { padding: 2.5rem 0; margin: 2rem 0; }
+    .rental-section h2 { font-size: 1.4rem; }
+    .rental-grid { grid-template-columns: 1fr; gap: 1rem; padding: 0 1rem; }
+    .rental-card { padding: 1.2rem; }
+    .rental-card h4 { font-size: 0.9rem; }
+    .rental-card li { font-size: 0.82rem; }
+
+    .footer { padding: 2.5rem 0 2rem; }
+    .footer .tagline { font-size: 1.1rem; }
+  }
+
+  /* ── Very small screens ── */
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 1.7rem; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .section-header h2 { font-size: 1.25rem; }
+    .day-badge { font-size: 0.7rem; padding: 0.25rem 1rem; }
+  }
+
+  @media print {
+    .hero { min-height: auto; padding: 3rem 2rem; }
+    .rental-section { background: #eee; color: var(--ink); }
+    .rental-card { border: 1px solid #ccc; }
+    .rental-card h4 { color: var(--accent); }
+    .rental-card p, .rental-card li { color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Family Travel Guide</div>
+    <h1>2026 五一<span>杭州家庭游攻略</span></h1>
+    <div class="hero-meta">
+      <div><span class="dot"></span> 4月30日 – 5月4日</div>
+      <div><span class="dot"></span> 5天4晚</div>
+      <div><span class="dot"></span> 杭州 · 新昌 · 梅城</div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 向下浏览</div>
+</section>
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<section class="overview">
+  <div class="container">
+    <div class="section-header" style="padding-top:0;">
+      <h2>行程总览</h2>
+      <p class="subtitle">父母从内蒙古远道而来，兼顾休息与游玩</p>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="date">4/30 周三</div>
+        <div class="title">接站 · 回家休息</div>
+        <div class="transport">火车抵达杭州</div>
+      </div>
+      <div class="overview-card">
+        <div class="date">5/1 周四</div>
+        <div class="title">休整 + 滨江 + 宝石山</div>
+        <div class="transport">🚇 地铁5号线</div>
+      </div>
+      <div class="overview-card">
+        <div class="date">5/2 周五</div>
+        <div class="title">新昌一日游</div>
+        <div class="transport">🚗 租车 · 140km</div>
+      </div>
+      <div class="overview-card">
+        <div class="date">5/3 周六</div>
+        <div class="title">梅城古镇一日游</div>
+        <div class="transport">🚗 租车 · 120km</div>
+      </div>
+      <div class="overview-card">
+        <div class="date">5/4 周日</div>
+        <div class="title">小河直街 · 拱宸桥</div>
+        <div class="transport">🚶 步行 / 地铁</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">· · ·</div>
+
+<!-- ═══════════ DAY 0: 4/30 ═══════════ -->
+<div class="container">
+  <div class="section-header">
+    <div class="day-badge">4月30日 · 周三</div>
+    <h2>接站回家</h2>
+    <p class="subtitle">路途辛苦，早点休息</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">晚间</div>
+      <div class="timeline-title">火车站接父母</div>
+      <div class="timeline-desc">父母从内蒙古坐火车抵达杭州，接站后直接回拱墅区上塘街道的家中休息。建议提前备好水果、小零食，家里烧壶热水，让爸妈洗个热水澡好好睡一觉。</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">· · ·</div>
+
+<!-- ═══════════ DAY 1: 5/1 ═══════════ -->
+<div class="container">
+  <div class="section-header">
+    <div class="day-badge">5月1日 · 周四</div>
+    <h2>休整 · 滨江半日游 · 夜爬宝石山</h2>
+    <p class="subtitle">不租车，避开五一首日拥堵，地铁出行</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">上午</div>
+      <div class="timeline-title">在家休息</div>
+      <div class="timeline-desc">睡到自然醒，缓解旅途疲劳。在家吃个简单的早午饭，聊聊天。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:00</div>
+      <div class="timeline-title">出发去滨江</div>
+      <div class="timeline-desc">坐地铁5号线前往滨江区。5号线可直达滨江沿线。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:30 – 15:30</div>
+      <div class="timeline-title">璞荟铭庭 · 实地看房</div>
+      <div class="timeline-desc">带父母去滨江璞荟铭庭小区看一下买的房子，实地感受一下户型、周边环境和小区配套。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:30 – 16:30</div>
+      <div class="timeline-title">游卡文化公园</div>
+      <div class="timeline-desc">带爸妈去你上班的地方转转，让他们看看你的工作环境，拍拍照。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">17:00 – 18:30</div>
+      <div class="timeline-title">龙湖天街 · 费大厨晚餐</div>
+      <div class="timeline-desc">滨江龙湖天街吃费大厨辣椒炒肉，湘菜口味，招牌菜辣椒炒肉必点。建议提前在大众点评取号排队，五一人会比较多。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">19:00 – 20:30</div>
+      <div class="timeline-title">夜爬宝石山 · 蛤蟆峰</div>
+      <div class="timeline-desc">地铁到少年宫站或凤起路站，步行前往宝石山。夜爬约1~1.5小时，蛤蟆峰是看西湖和城市夜景的绝佳位置。建议穿防滑运动鞋，带一个小手电。爬完后坐地铁回拱墅。</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div>
+      <div class="food-name">🍽️ 费大厨辣椒炒肉（龙湖天街店）</div>
+      <div class="food-type">湘菜 · 滨江龙湖天街</div>
+      <div class="food-desc">招牌辣椒炒肉、酸菜鱼、农家小炒肉。口味偏辣，如果爸妈吃不了太辣可以跟服务员说少辣。</div>
+    </div>
+    <div class="food-price">人均 ¥85</div>
+  </div>
+
+  <div class="info-card jade">
+    <h3>💡 小贴士</h3>
+    <ul>
+      <li>宝石山夜爬路线：保俶塔入口上山 → 初阳台 → 蛤蟆峰（看夜景）→ 原路返回，全程约1小时</li>
+      <li>5月初天黑约18:40左右，建议19:00开始爬，到蛤蟆峰正好天刚黑透，夜景最美</li>
+      <li>山上蚊虫多，建议喷驱蚊水</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider">· · ·</div>
+
+<!-- ═══════════ DAY 2: 5/2 ═══════════ -->
+<div class="container">
+  <div class="section-header">
+    <div class="day-badge">5月2日 · 周五</div>
+    <h2>新昌一日游</h2>
+    <p class="subtitle">浙东唐诗之路上的千年小城 · 自驾约2小时</p>
+  </div>
+
+  <div class="info-card highlight">
+    <h3>📍 关于新昌</h3>
+    <p>新昌县隶属绍兴市，有1100多年建县历史，是浙东唐诗之路和佛教之旅的核心节点。李白《梦游天姥吟留别》中的天姥山就在新昌境内。这里有丹霞地貌的穿岩十九峰、千年古刹大佛寺，以及各种地道的绍兴小吃。五一期间相比西湖、乌镇等热门景区，新昌游客要少得多。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">07:30</div>
+      <div class="timeline-title">出发</div>
+      <div class="timeline-desc">从拱墅出发，走杭甬高速转上三高速，全程约140km，预计2小时到达。建议早出发避开高速拥堵。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">09:30 – 12:00</div>
+      <div class="timeline-title">穿岩十九峰景区</div>
+      <div class="timeline-desc">丹霞地貌，十九座山峰排列壮观。核心体验是飞龙栈道（悬崖栈道，类似玻璃栈道体验，需另购20元体验券）和999级台阶登顶，体力好的话全程约2-2.5小时。注意飞龙栈道15:00停止进入，上午去最合适。门票约60元。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:00 – 13:30</div>
+      <div class="timeline-title">新昌县城午餐</div>
+      <div class="timeline-desc">回到新昌县城吃当地特色美食。推荐鼓山中路、沃州路一带找饭馆，可以尝试烤汤包、芋饺、炒年糕等绍兴风味小吃。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:00 – 16:30</div>
+      <div class="timeline-title">新昌大佛寺景区</div>
+      <div class="timeline-desc">始建于东晋，距今1600多年。石弥勒佛高16.3米，是江南第一大佛。核心看点：般若谷（采石坑改造的佛教文化景观）、千佛岩（窟内千余尊小佛）、露天弥勒。景区就在县城边上，非常方便。门票约80元。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">17:00</div>
+      <div class="timeline-title">返程回杭州</div>
+      <div class="timeline-desc">原路返回，预计19:00左右到家。可以在回程路上找个服务区休息一下。到家后随便吃点，早点休息。</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div>
+      <div class="food-name">🍽️ 新昌当地小吃</div>
+      <div class="food-type">绍兴风味 · 鼓山中路/沃州路</div>
+      <div class="food-desc">新昌烤汤包（外脆内多汁）、芋饺（手工芋头饺子）、炒年糕、蒸汤包。街边小馆子味道最正宗。</div>
+    </div>
+    <div class="food-price">人均 ¥40-60</div>
+  </div>
+
+  <div class="info-card gold">
+    <h3>⚠️ 注意事项</h3>
+    <ul>
+      <li>穿岩十九峰的飞龙栈道下午3点停止进入，一定要上午先去十九峰</li>
+      <li>大佛寺主殿此前有过维修，出发前建议确认是否开放</li>
+      <li>高速路费参考：单程约70元</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider">· · ·</div>
+
+<!-- ═══════════ DAY 3: 5/3 ═══════════ -->
+<div class="container">
+  <div class="section-header">
+    <div class="day-badge">5月3日 · 周六</div>
+    <h2>梅城古镇一日游</h2>
+    <p class="subtitle">严州古府 · 三江交汇 · 自驾约1.5小时</p>
+  </div>
+
+  <div class="info-card highlight">
+    <h3>📍 关于梅城</h3>
+    <p>梅城古镇位于建德市东部，是长三角唯一一座州府规制完整的古城，有1700多年历史。古称"严州"，范仲淹、杜牧、陆游都曾在此任职或游历。这里新安江与兰江在此汇合成富春江，三江交汇处景色壮美。古城墙的雉堞被砌成梅花形，这也是"梅城"名字的由来。门票免费，是一座真正有生活气息的古镇。</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">08:00</div>
+      <div class="timeline-title">出发</div>
+      <div class="timeline-desc">从拱墅出发，走杭新景高速，全程约120km，预计1.5小时到达。比去新昌近一些，可以稍微晚出发。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">09:30 – 11:30</div>
+      <div class="timeline-title">梅城古镇漫步</div>
+      <div class="timeline-desc">从澄清门进入古镇，沿正大街一路逛过去。看点包括：梅花形古城墙、严州金石馆、严州邮驿文化展示馆、各种牌坊和徽派民居。古街两侧白墙黛瓦，青石板路，节奏很慢，适合带着爸妈慢慢走。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">11:30 – 13:00</div>
+      <div class="timeline-title">古镇午餐 + 小吃</div>
+      <div class="timeline-desc">梅城的小吃一条街很丰盛。必吃严州烤饼（梅干菜肉馅，5元/个）和建德豆腐包。正餐推荐古府酒店餐厅，建德本地菜为主，严州肉圆、梅菜烧鸭、三江大白条鱼都值得尝试。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:30 – 15:00</div>
+      <div class="timeline-title">古城墙 · 三江口观景</div>
+      <div class="timeline-desc">午饭后上古城墙散步，城墙步道宽敞平整。在城墙上可以俯瞰三江交汇的壮阔景象——新安江自西而来，兰江自南汇入，合成富春江东流。这个视角非常值得。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:00 – 16:00</div>
+      <div class="timeline-title">自由闲逛</div>
+      <div class="timeline-desc">可以在古镇里喝杯茶，逛逛特产店，买些严州酥饼做伴手礼。感受古镇的烟火气。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">16:00</div>
+      <div class="timeline-title">返程回杭州</div>
+      <div class="timeline-desc">原路返回，预计17:30左右到家。今天行程比较轻松，不会太累。还车也可以安排在今天回来之后。</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div>
+      <div class="food-name">🍽️ 古府酒店餐厅</div>
+      <div class="food-type">建德本地菜 · 梅城古镇总府街211号</div>
+      <div class="food-desc">严州肉圆、梅菜烧鸭、三江大白条鱼、里叶莲子鸡。环境雅致，有包厢可选。</div>
+    </div>
+    <div class="food-price">人均 ¥80</div>
+  </div>
+  <div class="food-card">
+    <div>
+      <div class="food-name">🥟 古镇小吃（街边）</div>
+      <div class="food-type">特色小吃 · 正大街小吃一条街</div>
+      <div class="food-desc">严州烤饼（5元）、建德豆腐包（3-5元）、三都麻糍、凉拌粉干、猪肉馄饨。边逛边吃最有感觉。</div>
+    </div>
+    <div class="food-price">人均 ¥20-30</div>
+  </div>
+</div>
+
+<div class="divider">· · ·</div>
+
+<!-- ═══════════ DAY 4: 5/4 ═══════════ -->
+<div class="container">
+  <div class="section-header">
+    <div class="day-badge">5月4日 · 周日</div>
+    <h2>小河直街 · 拱宸桥 · 闲逛收尾</h2>
+    <p class="subtitle">离家近、不赶路，轻松逛吃</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">上午</div>
+      <div class="timeline-title">睡到自然醒</div>
+      <div class="timeline-desc">前两天自驾比较累了，今天彻底放松。在家吃完早饭，10点多出门即可。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:30 – 12:00</div>
+      <div class="timeline-title">小河直街历史街区</div>
+      <div class="timeline-desc">就在拱墅区，离家很近。运河边的老街区，白墙黑瓦的老房子，至今还有原住民生活在这里。街区不大但很有味道，青石板路、老茶馆、手工艺铺子，适合慢慢逛。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:00 – 13:30</div>
+      <div class="timeline-title">午餐 · 老头油爆虾</div>
+      <div class="timeline-desc">杭帮菜名店，招牌油爆虾是杭州一绝。建议提前在大众点评取号。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:00 – 16:00</div>
+      <div class="timeline-title">拱宸桥 · 桥西历史街区</div>
+      <div class="timeline-desc">拱宸桥是京杭大运河南端的标志，三孔石桥非常壮观。桥西历史街区有中国扇博物馆、中国伞博物馆、中国刀剪剑博物馆，全部免费开放，建筑本身也很漂亮。沿着运河走走很惬意。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">16:00 后</div>
+      <div class="timeline-title">回家休息 / 自由安排</div>
+      <div class="timeline-desc">如果爸妈还有精力可以在附近逛逛超市买点杭州特产带回去，或者在家收拾行李准备返程。</div>
+    </div>
+  </div>
+
+  <div class="food-card">
+    <div>
+      <div class="food-name">🍽️ 老头油爆虾</div>
+      <div class="food-type">杭帮菜 · 拱墅区多家分店</div>
+      <div class="food-desc">招牌油爆虾必点，虾壳酥脆虾肉弹牙。还有干炸响铃、龙井虾仁、西湖醋鱼等经典杭帮菜。带爸妈吃一顿正宗杭州味道。</div>
+    </div>
+    <div class="food-price">人均 ¥100-120</div>
+  </div>
+
+  <div class="info-card jade">
+    <h3>🎁 推荐伴手礼</h3>
+    <ul>
+      <li>知味观/楼外楼的糕点礼盒（桂花糕、绿豆糕、定胜糕）</li>
+      <li>西湖龙井茶（认准"西湖产区"标识）</li>
+      <li>梅城带回来的严州酥饼</li>
+      <li>张小泉剪刀（桥西历史街区刀剪剑博物馆旁可买）</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ CAR RENTAL ═══════════ -->
+<section class="rental-section">
+  <div class="container">
+    <h2>🚗 租车指南</h2>
+    <p class="subtitle">5月2日 – 5月3日 · 共租2天</p>
+  </div>
+  <div class="rental-grid">
+    <div class="rental-card">
+      <h4>平台推荐</h4>
+      <ul>
+        <li>神州租车 — 价格通常最低，直营网点多，自助取还车方便</li>
+        <li>一嗨租车 — 车型丰富，支持省内免费异地还车</li>
+        <li>提前至少一周预订，五一期间价格会涨2-3倍，越早订越好</li>
+      </ul>
+    </div>
+    <div class="rental-card">
+      <h4>价格参考（五一期间）</h4>
+      <ul>
+        <li>经济型（轩逸/雷凌）：约 ¥250-400/天</li>
+        <li>舒适型（天籁/迈腾）：约 ¥400-600/天</li>
+        <li>SUV（途观/RAV4）：约 ¥450-700/天</li>
+        <li>基本保险服务费：约 ¥40-60/天</li>
+      </ul>
+    </div>
+    <div class="rental-card">
+      <h4>取还车建议</h4>
+      <ul>
+        <li>5月1日晚或5月2日一早取车，5月3日傍晚还车</li>
+        <li>选拱墅区/市中心附近的取车点，减少折腾</li>
+        <li>还车前加油至取车时油量，避免被收油费差价</li>
+        <li>ETC可直接用，高速费在APP内结算</li>
+      </ul>
+    </div>
+    <div class="rental-card">
+      <h4>注意事项</h4>
+      <ul>
+        <li>需携带身份证 + 驾照原件，信用卡免押金</li>
+        <li>取车时仔细检查车况、拍照留证（划痕等）</li>
+        <li>五一期间杭州部分路段限行外地牌照，建议租浙A牌车辆</li>
+        <li>买好基本保险，出行更安心</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="tagline">祝爸妈杭州之行愉快 🏡</div>
+    <p>攻略生成于 2026年4月 · 出发前请再次确认景区开放情况和门票价格</p>
+  </div>
+</footer>
+
+</body>
+</html>
